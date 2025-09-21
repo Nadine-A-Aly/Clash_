@@ -1,0 +1,181 @@
+﻿<UserControl x:Class="RevitAddin1.Views.Tabs.ReportTabUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:converters="clr-namespace:RevitAddIn1.Views.Converters"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Include the theme resources in UserControl -->
+                <ResourceDictionary Source="/RevitAddin1;component/Styles/Layout/MainWindowDark.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- FIXED: Enhanced TextBox style for better text visibility -->
+            <Style x:Key="ProjectNameTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                <Setter Property="MinWidth" Value="250"/>
+                <Setter Property="MaxWidth" Value="450"/>
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Padding" Value="12,6"/>
+                <Setter Property="TextWrapping" Value="NoWrap"/>
+                <Setter Property="AcceptsReturn" Value="False"/>
+                <Setter Property="MaxLength" Value="100"/>
+                <Setter Property="HorizontalScrollBarVisibility" Value="Auto"/>
+                <Setter Property="VerticalScrollBarVisibility" Value="Hidden"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="FontWeight" Value="Normal"/>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20" VerticalAlignment="Top">
+            <TextBlock Text="CLASH REPORTS" Style="{DynamicResource MainContentTitleStyle}" FontSize="24" Margin="0,0,0,20"/>
+
+            <!-- Report Generation Section -->
+            <Border Background="{DynamicResource SecondaryBrush}" Padding="20" CornerRadius="10" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="Generate Clash Report" Foreground="White" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                            <TextBlock Text="Select the format and generate a comprehensive clash detection report." 
+                                       Foreground="White" FontSize="14" Margin="0,0,0,15" TextWrapping="Wrap"/>
+
+                            <TextBlock Text="Available Formats:" Foreground="White" FontWeight="Bold" Margin="0,0,0,10"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                                <TextBlock Text="• HTML (Visual Report)   • CSV (Data Export)   • TXT (Text Summary)" 
+                                           Foreground="White" FontSize="12"/>
+                            </StackPanel>
+
+                            <!-- FIXED: Project Name TextBox with proper sizing and text visibility -->
+                            <StackPanel Orientation="Horizontal" Margin="0,5" VerticalAlignment="Center">
+                                <TextBlock Text="Project Name:" Foreground="White" VerticalAlignment="Center" Width="100" Margin="0,0,10,0"/>
+                                <TextBox Style="{StaticResource ProjectNameTextBoxStyle}"
+                                         Height="32"
+                                         Padding="2"
+                                         Background="White" 
+                                         Text="{Binding ProjectName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         ToolTip="{Binding ProjectName, StringFormat='Project Name: {0}'}"
+                                         BorderBrush="#FFBDC3C7"
+                                         BorderThickness="1"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1">
+                            <Button Content="Generate Report" Width="150" Height="40" Margin="0,0,0,15"
+                                    Command="{Binding GenerateReportCommand}"
+                                    Style="{DynamicResource FooterButtonStyle}"
+                                    ToolTip="Generate clash report in selected format"/>
+
+                            <Button Content="Quick HTML Report" Width="150" Height="35" Margin="0,0,0,10"
+                                    Command="{Binding QuickHtmlReportCommand}"
+                                    Style="{DynamicResource FooterButtonStyle}"
+                                    ToolTip="Generate HTML report with default settings"/>
+
+                            <Button Content="Export to CSV" Width="150" Height="35"
+                                    Command="{Binding ExportCsvCommand}"
+                                    Style="{DynamicResource FooterButtonStyle}"
+                                    ToolTip="Export clash data to CSV file"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Report Statistics -->
+            <Border Background="{DynamicResource SecondaryBrush}" Padding="20" CornerRadius="10" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="Current Session Statistics" Foreground="White" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                            <TextBlock Foreground="White" FontSize="16" Margin="0,5">
+                                <Run Text="Total Clashes: "/>
+                                <Run Text="{Binding Clashes.Count, Mode=OneWay}" FontWeight="Bold" Foreground="#FFE0E0E0"/>
+                            </TextBlock>
+                            <TextBlock Foreground="White" FontSize="16" Margin="0,5">
+                                <Run Text="Selected: "/>
+                                <Run Text="{Binding SelectedClashesCount, Mode=OneWay}" FontWeight="Bold" Foreground="#FF90EE90"/>
+                            </TextBlock>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="10,0,10,0">
+                            <TextBlock Foreground="White" FontSize="16" Margin="0,5">
+                                <Run Text="Categories A: "/>
+                                <Run Text="{Binding CategoriesOne.Count, Mode=OneWay}" FontWeight="Bold" Foreground="#FFE0E0E0"/>
+                            </TextBlock>
+                            <TextBlock Foreground="White" FontSize="16" Margin="0,5">
+                                <Run Text="Categories B: "/>
+                                <Run Text="{Binding CategoriesTwo.Count, Mode=OneWay}" FontWeight="Bold" Foreground="#FFE0E0E0"/>
+                            </TextBlock>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" Margin="10,0,0,0">
+                            <TextBlock Foreground="White" FontSize="16" Margin="0,5">
+                                <Run Text="Active Links: "/>
+                                <Run Text="{Binding ActiveLinksCount, Mode=OneWay}" FontWeight="Bold" Foreground="#FFE0E0E0"/>
+                            </TextBlock>
+                            <TextBlock Foreground="White" FontSize="16" Margin="0,5">
+                                <Run Text="Distance Filter: "/>
+                                <Run Text="{Binding EnableDistanceFilter, Converter={x:Static converters:BoolToTextConverter.Instance}}" 
+                                     Foreground="{Binding EnableDistanceFilter, Converter={x:Static converters:BoolToColorConverter.Instance}}"/>
+                            </TextBlock>
+                            <TextBlock Foreground="White" FontSize="16" Margin="0,5">
+                                <Run Text="Length Filter: "/>
+                                <Run Text="{Binding EnableLengthFilter, Converter={x:Static converters:BoolToTextConverter.Instance}}" 
+                                     Foreground="{Binding EnableLengthFilter, Converter={x:Static converters:BoolToColorConverter.Instance}}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Report Features -->
+            <Border Background="{DynamicResource SecondaryBrush}" Padding="20" CornerRadius="10">
+                <StackPanel>
+                    <TextBlock Text="Report Features" Foreground="White" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,15,0">
+                            <TextBlock Text="HTML Report Includes:" Foreground="White" FontWeight="Bold" Margin="0,0,0,10"/>
+                            <TextBlock Text="• Professional styled report with company branding" Foreground="White" FontSize="12" Margin="0,3"/>
+                            <TextBlock Text="• Summary statistics and category breakdown" Foreground="White" FontSize="12" Margin="0,3"/>
+                            <TextBlock Text="• Detailed clash table with all measurements" Foreground="White" FontSize="12" Margin="0,3"/>
+                            <TextBlock Text="• Distance statistics (min, max, average)" Foreground="White" FontSize="12" Margin="0,3"/>
+                            <TextBlock Text="• Color-coded status indicators" Foreground="White" FontSize="12" Margin="0,3"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="15,0,0,0">
+                            <TextBlock Text="Export Options:" Foreground="White" FontWeight="Bold" Margin="0,0,0,10"/>
+                            <TextBlock Text="• CSV format for data analysis in Excel" Foreground="White" FontSize="12" Margin="0,3"/>
+                            <TextBlock Text="• Text format for simple documentation" Foreground="White" FontSize="12" Margin="0,3"/>
+                            <TextBlock Text="• Automatic file naming with timestamp" Foreground="White" FontSize="12" Margin="0,3"/>
+                            <TextBlock Text="• Option to automatically open generated report" Foreground="White" FontSize="12" Margin="0,3"/>
+                            <TextBlock Text="• All measurements and clash descriptions included" Foreground="White" FontSize="12" Margin="0,3"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

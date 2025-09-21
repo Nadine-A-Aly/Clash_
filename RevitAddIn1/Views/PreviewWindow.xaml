@@ -1,0 +1,54 @@
+﻿<Window x:Class="RevitAddin1.Views.PreviewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Distance Preview" 
+        Height="600" 
+        Width="1200" 
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Main Canvas for Drawing - No ScrollViewer -->
+        <Canvas x:Name="DiagramCanvas" 
+                Grid.Row="0"
+                Background="White" 
+                Width="900" 
+                Height="400"/>
+
+        <!-- Close Button -->
+        <Border Grid.Row="1" 
+                Background="#FF2D5A5A" 
+                Height="50">
+            <Button Content="Close" 
+                    Width="80" 
+                    Height="30"
+                    Background="#FF4A7A7A"
+                    Foreground="White"
+                    BorderBrush="#FF1A3333"
+                    BorderThickness="1"
+                    Cursor="Hand"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Click="CloseButton_Click">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            TextElement.Foreground="{TemplateBinding Foreground}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+        </Border>
+    </Grid>
+</Window>
